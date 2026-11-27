@@ -1,6 +1,11 @@
-:host {
+#chart {
   display: block; /* Required so width/height take effect */
   width: 750px;
   height: 450px;
   border: 2px solid #333333;
+}
+
+.box{
+  display: flex;
+  gap: 20px;
 }

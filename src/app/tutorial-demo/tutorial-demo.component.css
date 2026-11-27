@@ -1,0 +1,15 @@
+#chart {
+  display: block; /* Required so width/height take effect */
+  width: 750px;
+  height: 450px;
+  border: 2px solid #333333;
+}
+
+.demoBox{
+  display: flex;
+  gap: 20px;
+}
+
+p{
+  white-space: pre-line;
+}

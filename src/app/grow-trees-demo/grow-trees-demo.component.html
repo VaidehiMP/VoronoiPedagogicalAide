@@ -1,0 +1,32 @@
+<h2>The Trees</h2>
+<p>Here is a forest canopy-growing display. Plant your seeds and watch how the trees grow into a canopy that looks like a Voronoi diagram.</p>
+<p>(INSERT CONNECTION BETWEEN TWO)</p>
+<p>Once you have addded points to the plain, click the 'Grow' button to watch the trees grow. Once they are fully grown, you can add more seeds and see how the forest canopy would look grown with the new number and position of seeds. Reset the plane (only once the diagram is completed) to start fresh.</p>
+<div class="box">
+    <div class="chartBox">
+        <div #chartContainer id="chart">
+            <canvas #chart baseChart 
+            [data]="scatterData" 
+            [options]="chartOptions" 
+            width="750" 
+            height="450">
+            </canvas>
+        </div>
+        <button [disabled]="diagramMade" (click)="makeVoronoiDiagram()">Grow</button>
+        <button [disabled]="!diagramMade" (click)="reset()">Reset</button>
+    </div>
+    <div>
+        <p>Here you can see the point locations of all of your trees. </p>
+        <p>Now pretend you want to cut down one of your trees once they have grown. An input box will show up once the canopy is grown. Insert the coordinate of that tree into the box and click 'Cut Down.' Watch what happens to the forest canopy if that tree is removed.</p>
+        <br>
+        <ul>
+            Tree Locations:
+            <li *ngFor="let tree of $any(scatterData.datasets[0].data); let i = index">
+                x: {{ tree.x }}, y: {{ tree.y }}
+            </li>
+        </ul>
+        <input *ngIf="diagramMade" #coord type="text" id="coord" name="coord" placeholder="Format: x,y" required>
+        <button *ngIf="diagramMade" (click)="removeTree()">Cut Down</button>
+        <p *ngIf="showRemoveError">Enter a valud point coordinate.</p>
+    </div>
+</div>

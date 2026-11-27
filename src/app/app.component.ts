@@ -1,11 +1,12 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { DemoComponent } from './demo/demo.component';
+import { TutorialDemoComponent } from './tutorial-demo/tutorial-demo.component';
+import { GrowTreesDemoComponent } from './grow-trees-demo/grow-trees-demo.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, DemoComponent],
+  imports: [RouterOutlet, TutorialDemoComponent, GrowTreesDemoComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })

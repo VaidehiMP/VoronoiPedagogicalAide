@@ -1,0 +1,21 @@
+<h2>The Demo</h2>
+<p>In the demo below, you will be shown how the divide-and-conquer algorithm is used to find the edges of a Voronoi diagram. Read the text to the right to understand what to do next.</p>
+<div class="demoBox">
+    <div class="demo">
+        <div #chartContainer id="chart">
+            <canvas #chart baseChart 
+            [data]="scatterData" 
+            [options]="chartOptions" 
+            width="750" 
+            height="450">
+            </canvas>
+        </div>
+        <!-- <p>{{tutorialText}}</p> -->
+        <button [disabled]="!startTutorial" (click)="calcVoronoiEdgesTutorial()">Make</button>
+        <button [disabled]="!finishSteps" (click)="calcVoronoiEdgesRest()">Finish</button>
+        <button [disabled]="!stepsDone" (click)="reset()">Reset</button>
+    </div>
+    <div class="text">
+        <p>{{tutorialText}}</p>
+    </div>
+</div>
