@@ -7,7 +7,7 @@
 <h3>Related Work</h3>
 <p>There are many other student-made examples of aids to teach how Voronoi diagrams work (like https://alexbeutel.com/webgl/voronoi.html). I wanted to build on the idea of showing how Voronoi diagrams look to explain the process clearly using one specific algorithm that I chose because it seemed less popular than others that have been used in other pedagocial aids (like Fortune's algorithm).</p>
 <p>While researching, I found that are canopy-building simulations available like Vorest which was where my inspiration started. Vorest takes in tree data and then simulates the growth and changes in a canopy with time. I wanted to create a small scale version of that where the user could also add and remove trees once the canopy is grown so that they can see how the change in the trees leads to changes in the end canopy as well.</p>
-<p>Three external libraries have been used in significant ways in this project:</p>
+<p>Four external libraries have been used in this project:</p>
 <ul>
     <li>d3</li>
     <p>The d3 function contours is used in this project. My algorithm creates the regions of where each cell in the Voronoi diagram is. To extract the edges using the region information, I used d3.contours to find the contours outlining each region.</p>
@@ -15,5 +15,7 @@
     <p>The simplify-js function simplify is used in this project. Once I extract the contours of each region, the simplify function is used to reduce the number of points I got from the contours function while still keeping the shape of the line.</p>
     <li>ng2-charts</li>
     <p>The BaseChartDirective directive is used in this project to create a reactive chart. All of the animations and demos rely on and build upon these charts.</p>
+    <li>voronoi</li>
+    <p>The voronoi Site class is used in this project. It is a structure that holds an id, x position, and y position. This represents a tree in the tree demo. It is leftover from when I used the external library to find the diagram's edges to draw the initial tree demo animations. I stopped using the method to find the edges but found the class useful in how it saved the data, so I kept just that.</p>
 </ul>
-<p>Using the first two libraries, I was able to get the edges of each region which I then used in the animation of the demo of the tree canopies.</p>
+<p>Using the first two libraries, I was able to get the edges of each region which I then used in the animation of the demo of the tree canopies. This was an addition to my existing functionality as it used the regions I had already calculated for the Voronoi diagram. I added to these functions by animating the tree growth and using the edges I got using these functions to determine where each tree's animation would end.</p>
