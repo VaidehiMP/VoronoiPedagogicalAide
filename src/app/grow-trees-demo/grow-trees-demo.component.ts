@@ -1,9 +1,10 @@
-import { Component, Directive, ElementRef, HostListener, ViewChild } from '@angular/core';
-import { Voronoi, BoundingBox, Site, Diagram } from 'voronoijs';
+import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
+import { Site } from 'voronoijs';
 import { BaseChartDirective } from 'ng2-charts';
-import { Chart, ChartConfiguration, ChartData, ChartType, Point, registerables } from 'chart.js';
+import { Chart, ChartData, registerables } from 'chart.js';
 import { NgFor, NgIf } from '@angular/common';
 import * as d3 from 'd3';
+import simplify from 'simplify-js';
 
 Chart.register(...registerables); 
 
@@ -118,10 +119,9 @@ export class GrowTreesDemoComponent {
     };
     this.chartElement?.chart?.update();
     this.diagramMade = false;
+    console.log(this.scatterData)
   }
 
-   private lineNum = 0;
-  private regionNum = 0;
   private divideAndConquerTwo(pointIds: any, startX: number, endX: number, startY: number, endY: number, delay: boolean){
     if(startX==endX && startY==endY){
       let closestPoint = null;
@@ -292,46 +292,39 @@ export class GrowTreesDemoComponent {
       }
     }
     // console.log(this.diagram);
-    const contours = d3.contours()
-    .size([750, 450])
-    .thresholds(ids)
-    .smooth(false);
-    const polygons = contours(this.diagram.flat());
-    // console.log(polygons);
-
-    let lines = [];
-    const numPolygons = polygons.length;
-    for(let l=0; l<numPolygons; l++){
-      const coords = polygons[l].coordinates[0][0];
-      const numCoords = coords.length-1;
-      let pointLeft = coords[0];
-      let pointCenter = coords[1];
-      let pointRight = coords[2];
-      for(let i=1; i<numCoords; i++){
-        const determinant = ((pointCenter[0]*pointLeft[1])-(pointCenter[1]*pointLeft[0])) - (pointRight[0] * (pointLeft[1]-pointCenter[1])) + (pointRight[1] * (pointLeft[0]-pointCenter[0]));
-        if(determinant!=0){
-          lines.push([pointLeft, pointCenter]);
-          pointLeft = pointCenter;
-          pointCenter = coords[i+2];
-          // console.log(determinant);
-          pointRight = coords[i+3];
-        }
-        else{
-          pointCenter = coords[i+1];
-          pointRight = coords[i+2];
+    let lines = [[[0,0],[0,450]], [[0,0], [750,0]], [[750,0], [750,450]], [[0,450], [750,450]]];
+    for(const id of ids){
+      const mask = this.diagram.map(row =>
+        row.map(val => (val === id ? 1 : -1))
+      );
+      const c = d3.contours()
+        .size([750, 450])
+        .thresholds([0])
+        .smooth(false);
+      const contours = c(mask.flat());
+      const numPolygons = contours.length;
+      for(let l=0; l<numPolygons; l++){
+        const polygon = contours[l];
+        for(const coord of polygon.coordinates){
+          const coords = coord[0];
+          const numCoords = coords.length-1;
+          if(numCoords>=2){
+            const points = coords.map(([x, y]) => ({ x, y }));
+            const linesSimple = simplify(points);
+            const numL = linesSimple.length-1; 
+            for(let i=0; i<numL; i++){
+              lines.push([[linesSimple[i].x, linesSimple[i].y],[linesSimple[i+1].x, linesSimple[i+1].y]])
+            }
+          }
         }
       }
     }
-    // console.log('kebd');
-    // console.log(lines);
+
     return lines;
 
   }
 
   public makeVoronoiDiagram(){
-    console.log(this.dictLoc);
-    console.log(this.scatterData);
-    console.log(this.trees);
     const lines = this.getLines();
     let numEdges = lines.length;
     let newDataset = [this.scatterData.datasets[0]];
@@ -514,6 +507,7 @@ export class GrowTreesDemoComponent {
     this.chartElement?.chart?.update();
     this.dictLoc = new Map();
     this.diagramMade = false;
+    this.trees = new Array<Site>;
     // console.log(this.scatterData);
   }
 }

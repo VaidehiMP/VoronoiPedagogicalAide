@@ -1,0 +1,29 @@
+<h1>Voronoi Digrams: Pedagogical Aid</h1>
+<p>Voronoi diagrams are a partition of a plane into regions based around seed points.</p>
+<p>Imagine you are given n seed points and scatter them on a plane. We then form regions where every location (point) in that region is closer to its region's seed point than any other seed point. These regions form a diagram which is called a Voronoi diagram.</p>
+<p>Below is an example of a Voronoi diagram. The dots are the seed points and each color represents the region the seed point is in.</p>
+<img src="assets/images/VoronoiDiagramEx.png" alt="image of Voronoi diagram" width="400" height="400"/>
+<p>There are many different algorithms that can be used to find Voronoi diagrams more efficiently. Here are a few of those algorithms:</p>
+<ul>
+    <li>Fortune's Algorithm</li>
+    <p>Take a line that spans the plane either horizontally or vertically. As it finds a new point, create a new parabola whose vertex is the seed point. When one parabola meets or crosses another, that place where they meet is used to calculate where the cell of the seed point's region ends. </p>
+    <img src="assets/images/Sweep-line-algorithm.gif" alt="image of Voronoi diagram" width="400" height="400"/>
+    <li>Bowyer-Watson Algorithm</li>
+    <p>This algorithm starts with finding the Delaunay Triangulation of a set of points. To do so, create one big triangle with all the seed points in it. Then, for each seed point, add it to the triangle and find all existing triangles whose circumcricle has the new seed point. A circumcircle passes through every vertex of a polygon which makes any existing triangle with the seed point on its circumcircle a bad triangle. Those bad triangles are removed and connect the new seed point to edges to fill in the gaps caused by deleting the bad triangles. Voronoi diagrams are the dual of Delaunay triangulations. Using the circumcircles of the triangulation, the Voronoi diagram can be found.</p>
+    <img src="assets/images/triangulate.png" alt="image of Voronoi diagram" width="550" height="350"/>
+    <img src="assets/images/arrow_right.png" alt="image of Voronoi diagram" width="60" height="40"/>
+    <img src="assets/images/triangulated.png" alt="image of Voronoi diagram" width="250" height="150"/>
+    <img src="assets/images/arrow_right.png" alt="image of Voronoi diagram" width="60" height="40"/>
+    <img src="assets/images/dual.png" alt="image of Voronoi diagram" width="550" height="350"/>
+    <li>Shamos-Hoey Algorithm</li>
+    <p>This algorithm vertically splits the seed points in two and finds the cells for the diagram for each subset of points. Then find the common edges of both sub-diagrams and use that to "sew" the Voronoi diagram back together.</p>
+    <img src="assets/images/shamos1.png" alt="image of Voronoi diagram" width="150" height="250"/>
+    <img src="assets/images/arrow_right.png" alt="image of Voronoi diagram" width="60" height="40"/>
+    <img src="assets/images/shamos2.png" alt="image of Voronoi diagram" width="150" height="250"/>
+    <img src="assets/images/arrow_right.png" alt="image of Voronoi diagram" width="60" height="40"/>
+    <img src="assets/images/shamos3.png" alt="image of Voronoi diagram" width="150" height="250"/>
+    <img src="assets/images/arrow_right.png" alt="image of Voronoi diagram" width="60" height="40"/>
+    <img src="assets/images/shamos4.png" alt="image of Voronoi diagram" width="150" height="250"/>
+    <li>Divide-and-Conquer Algorithm</li>
+    <p>Use the 'Algortithm' link in the navbar to get a detailed explanation.</p>
+</ul>

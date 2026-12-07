@@ -1,0 +1,19 @@
+<h1>What is this project?</h1>
+<p>This project is a pedagocial aid to understand Voronoi diagrams using both a demo and an example of it in the real world.</p>
+<p>On the "Concept Overview" page, you can find an explanation about Vornoi diagrams along with some methods used to calculate the edges of one. On "The Algorithm" page, there is an explanation for the specific algorithm I want to explain and a demo to help understand how that algorithm works. On the 'Tree Growth' page, you can find a fun little demo showing how tree canopies grow in structures representing Voronoi diagrams and understand how adding or removing trees changes the overall shape of the final canopy.</p>
+<h3>My Motivation</h3>
+<p>The main goal of this project is to provide a learning aid for Voronoi diagrams. Through the demo, I hope that students can understand how they can use a specific algorithm to create Voronoi digrams.</p>
+<p>The second goal of this project is to understand how this geometrical concept is present in the real world. Trees naturally grow in this structure because is most beneficial to them which shows how splitting things on a plane based on their proximity to specific things can bring positive consequences you may not realize without drawing it out. Though this project doesn't have a very detailed or advanced demo to show how tree canopies grow, I wanted to create something that could provide that foundational knowledge on how Voronoi diagrams show how the world really works. By building on this idea, you can not only identify how nature can grow, but you can also predict how adding things to this environment (like pollution) or taking away from this environment (like through logging) can change the structure of the forest itself. If built even further upon that, this concept can be used in models aimed at finding how to help forests and their ecosystems.</p>
+<h3>Related Work</h3>
+<p>There are many other student-made examples of aids to teach how Voronoi diagrams work (like https://alexbeutel.com/webgl/voronoi.html). I wanted to build on the idea of showing how Voronoi diagrams look to explain the process clearly using one specific algorithm that I chose because it seemed less popular than others that have been used in other pedagocial aids (like Fortune's algorithm).</p>
+<p>While researching, I found that are canopy-building simulations available like Vorest which was where my inspiration started. Vorest takes in tree data and then simulates the growth and changes in a canopy with time. I wanted to create a small scale version of that where the user could also add and remove trees once the canopy is grown so that they can see how the change in the trees leads to changes in the end canopy as well.</p>
+<p>Three external libraries have been used in significant ways in this project:</p>
+<ul>
+    <li>d3</li>
+    <p>The d3 function contours is used in this project. My algorithm creates the regions of where each cell in the Voronoi diagram is. To extract the edges using the region information, I used d3.contours to find the contours outlining each region.</p>
+    <li>simplify-js</li>
+    <p>The simplify-js function simplify is used in this project. Once I extract the contours of each region, the simplify function is used to reduce the number of points I got from the contours function while still keeping the shape of the line.</p>
+    <li>ng2-charts</li>
+    <p>The BaseChartDirective directive is used in this project to create a reactive chart. All of the animations and demos rely on and build upon these charts.</p>
+</ul>
+<p>Using the first two libraries, I was able to get the edges of each region which I then used in the animation of the demo of the tree canopies.</p>

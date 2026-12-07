@@ -1,0 +1,20 @@
+nav {
+    background-color: rgb(6, 92, 3);
+    padding: 6px;
+}
+
+li {
+    display: inline;
+    align-items: left;
+    margin: 22px;
+}
+
+.link{
+    text-decoration: none;
+    color: white;
+}
+
+.link:visited{
+    text-decoration: none;
+    color: white;
+}

@@ -22,7 +22,9 @@ export class TutorialDemoComponent {
 
   public tutorialText = "geihlrnkd";
   public startTutorial = true;
+  public halfDone = false;
   public finishSteps = false;
+  public allowFinish = false;
   public stepsDone = false;
 
   public scatterData: ChartData = {
@@ -87,7 +89,7 @@ export class TutorialDemoComponent {
     for (let y = 0; y < 450; y++) {
       this.diagram[y] = new Array<number>(750).fill(0);
     }
-    this.tutorialText = "Add a number of points to the the plane on the left. \n\nNote: Add no more than 5 points and ensure there is some space between them to prevent the site from crashing.";
+    this.tutorialText = "Add a number of points to the the plane on the left. \n\nWarning: As more and more points are added, the time needed will increase. Start with no more than 5 points to get a feel of how long it will take.";
   }
 
   public trees = new Array<Site>;
@@ -134,7 +136,7 @@ export class TutorialDemoComponent {
   private regionNum = 0;
   private async divideAndConquer(pointIds: any, startX: number, endX: number, startY: number, endY: number, delay: boolean, delayLen: number){
     const haveDelay = ((endX-startX)>20 && (endY-startY)>20) && delay;
-    if(haveDelay){
+    if(haveDelay && !this.finishSteps){
       let newDataset = [...this.scatterData.datasets];
       newDataset.push(
         {
@@ -201,7 +203,7 @@ export class TutorialDemoComponent {
     let closestRightDown = null;
     let closestRightDownDist = 10000000;
     for(const [id, point] of this.dictLoc.entries()){
-      if(haveDelay){
+      if(haveDelay && !this.finishSteps){
         let newDataset = [...this.scatterData.datasets];
         // let newDataset = [this.scatterData.datasets[0]];
         newDataset.push(
@@ -290,13 +292,13 @@ export class TutorialDemoComponent {
       const color = this.dictColor.get(closestLeftUp);
       const colorStr = `rgba(${color.r}, ${color.g}, ${color.b}, 0.8)`;
       this.scatterData.datasets[index] = { ...this.scatterData.datasets[index], backgroundColor: colorStr, borderColor: colorStr };
-      if(haveDelay){
+      if(haveDelay && this.finishSteps){
         this.chartElement.chart!.update();
       }
     }
     else{
       this.scatterData = { datasets: this.scatterData.datasets.filter(d => d.label !== 'Region'+(this.regionNum-1)) };
-      if(haveDelay){
+      if(haveDelay && this.finishSteps){
         this.chartElement.chart!.update();
       }
       const halfX = Math.floor((endX-startX)/2)+startX;
@@ -408,8 +410,9 @@ export class TutorialDemoComponent {
   }
 
   public async calcVoronoiEdgesTutorial() {
-    this.tutorialText = "The algorithm first divides the plane into 50x50 blocks (smaller blocks would ensure precision but the block size has been increased for better visibility).\n\nFor each block, the distance is measured between each of the four corners and each point. We record which point each corner is closest to. If all the points are closest to the same same, they are recorded to belong to that point's region. The area is shaded to that region's color.\nIf all four corners are not closest to one point, the block is split into four blocks of the same size and the divide and the calculation is done again on them. This splitting continues until either all of the block's corners are closest to one point or we have reached a singular pixel and record its region by which point it is closest to. You can see whether a box was split by the borders.\n\nBecause boxes too small (less than 20x20 pixels) are not visible to us, the corner-to-points animation for them is not shown and there can be a slight delay up to 5 seconds. Do not be alarmed.\n\nThe demo will stop showing the animation around the halfway point of the plane. You can then click the 'Finish' button below to see the fully-partitioned Voronoi diagram.";
+    this.tutorialText = "The algorithm first divides the plane into 50x50 pixel blocks.\n\nFor each block, the distance is measured between each of the four corners and each point. We record which point each corner is closest to. If all the points are closest to the same seed point, they are recorded to belong to that point's region. The area is shaded to that region's color.\nIf all four corners are not closest to one point, the block is split into four blocks of the same size and the divide and the calculation is done again on them. This splitting continues until either all of the block's corners are closest to one point or we have reached a singular pixel, and we then record its region by which point it is closest to. You can see whether a box was split by the borders of each box.\n\nBecause boxes too small (less than 20x20 pixels) are not visible to us, the corner-to-points animation for them is not shown and there can be a slight delay. Do not be alarmed.\n\nThe demo will stop showing the animation around the halfway point of the plane. You can click the 'Finish' button below at any time before the animation stops or once it stops to see the fully-partitioned Voronoi diagram. The diagram may take a few seconds to load after you hit 'Finish'.";
     const ids = this.dictLoc.keys();
+    this.allowFinish = true;
     //10 x 10 best option
     for(let i=0; i<350; i+=50){
       for(let j=0; j<450; j+=50){
@@ -417,15 +420,28 @@ export class TutorialDemoComponent {
       }
     }
     this.startTutorial = false;
-    this.finishSteps = true;
-    console.log(this.diagram);
-    console.log(this.scatterData.datasets);
+    this.halfDone = true;
+    if(this.finishSteps){
+      this.calcVoronoiEdgesRest();
+    }
+    // this.allowFinish = false;
+    // console.log(this.diagram);
+    // console.log(this.scatterData.datasets);
   }
 
   public diagramNotMade = false;
 
+  public finishDemo(){
+    console.log(this.finishSteps);
+    this.allowFinish = false;
+    this.finishSteps = true;
+    if(this.halfDone){
+      this.calcVoronoiEdgesRest();
+    }
+  }
+
   public calcVoronoiEdgesRest() {
-    this.tutorialText = "As you can see in the diagram, ...\n\nClick the 'Reset' button to try the demo again."
+    this.tutorialText = "The Voronoi diagram is complete! \n\nClick the 'Reset' button to try the demo again."
     const ids = this.dictLoc.keys();
     //10 x 10 best option
     console.log("yes");
@@ -445,7 +461,7 @@ export class TutorialDemoComponent {
   }
 
   public reset(){
-    this.tutorialText = "Add a number of points to the the plane on the left. \n\nNote: Add no more than 5 points and ensure there is some space between them to prevent the site from crashing.";
+    this.tutorialText = "Add a number of points to the the plane on the left. \n\nWarning: As more and more points are added, the time needed will increase. Start with no more than 5 points to get a feel of how long it will take.";
     this.scatterData.datasets.push(
       {
         type: 'line',
@@ -476,6 +492,8 @@ export class TutorialDemoComponent {
     this.dictLoc = new Map();
     this.dictColor = new Map();
     this.startTutorial = true;
+    this.allowFinish = false;
+    this.halfDone = false;
     this.stepsDone = false;
     console.log(this.scatterData);
   }
