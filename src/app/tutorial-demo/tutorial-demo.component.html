@@ -26,10 +26,8 @@
             height="450">
             </canvas>
         </div>
-        <!-- <p>{{tutorialText}}</p> -->
         <button [disabled]="!startTutorial" (click)="calcVoronoiEdgesTutorial()">Make</button>
         <button [disabled]="!allowFinish" (click)="finishDemo()">Finish</button>
-        <!-- <button (click)="finishDemo()">Finish</button> -->
         <button [disabled]="!stepsDone" (click)="reset()">Reset</button>
     </div>
     <div class="text">

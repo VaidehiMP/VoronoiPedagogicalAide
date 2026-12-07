@@ -17,16 +17,36 @@ export class TutorialDemoComponent {
     private ref: ChangeDetectorRef,
   ) {}
 
+  // holds reactive chart
   @ViewChild(BaseChartDirective) chartElement!: BaseChartDirective;
   @ViewChild('chart', { read: ElementRef }) canvasElement!: ElementRef<HTMLCanvasElement>;
 
-  public tutorialText = "geihlrnkd";
+  // holds the text to right of demo
+  public tutorialText = "";
+  // holds whether can make diagram
   public startTutorial = true;
+  // holds whether the automatic animation is done
   public halfDone = false;
+  // holds whether you can skip to end of animation
   public finishSteps = false;
+  // holds whether you can click Finish button
   public allowFinish = false;
+  // holds whether can Reset
   public stepsDone = false;
+  // holds the points on the plane
+  public trees = new Array<Site>;
+  // holds the number of points on the plane
+  public numTrees = 0;
+  // holds the locations of points
+  public dictLoc = new Map();
+  // holds region colors of points
+  public dictColor = new Map();
+  // holds current line number
+  private lineNum = 0;
+  // holds current region number
+  private regionNum = 0;
 
+  // holds dots and lines on chart
   public scatterData: ChartData = {
     datasets: [
       {
@@ -40,6 +60,7 @@ export class TutorialDemoComponent {
     ]
   };
 
+  // specifies what chart can be like (like whether you can see the axes)
   public chartOptions: any = {
     responsive: false,
     maintainAspectRatio: false,
@@ -83,23 +104,27 @@ export class TutorialDemoComponent {
     }
   };
 
+  // tracks the Voronoi diagram by point ids
   private diagram: Array<Array<number>> = new Array<Array<number>>(450);
 
+  /**
+   * Initializes diagram and text on page
+   */
   ngOnInit(){
+    // creates 2d array with size of demo plane
     for (let y = 0; y < 450; y++) {
       this.diagram[y] = new Array<number>(750).fill(0);
     }
     this.tutorialText = "Add a number of points to the the plane on the left. \n\nWarning: As more and more points are added, the time needed will increase. Start with no more than 5 points to get a feel of how long it will take.";
   }
 
-  public trees = new Array<Site>;
-  public numTrees = 0;
-  public dictLoc = new Map();
-  public dictColor = new Map();
-
+  /**
+   * Updates the data of chart to add a point
+   */  
   @HostListener('click', ['$event'])
   public putPoint(event: MouseEvent) {
     const target = event.target as HTMLElement;
+    // only adds point if click on plane
     if (target.tagName === 'BUTTON') {
       return;
     }
@@ -112,6 +137,7 @@ export class TutorialDemoComponent {
     let y = event.offsetY;
     this.numTrees += 1;
     this.trees.push({id, x, y});
+    // add point to list of points
     this.scatterData = {
       datasets: [
         {
@@ -120,20 +146,22 @@ export class TutorialDemoComponent {
         }
       ]
     };
+    // put location in a dictionary
     this.dictLoc.set(id, {x: x, y: y});
+    // give that point a region color
     this.dictColor.set(id, {r: Math.floor(Math.random() * 254), g: Math.floor(Math.random() * 254), b: Math.floor(Math.random() * 254)});
     this.chartElement?.chart?.update();
   }
 
-  private delay(ms: number) {
+  /**
+   * Pauses everything for specified time
+   */  
+  private delay(time: number) {
     return new Promise(resolve => {
-    const id =  setTimeout(resolve, ms);
-  });
+      const id =  setTimeout(resolve, time);
+    });
   }
   
-
-  private lineNum = 0;
-  private regionNum = 0;
   private async divideAndConquer(pointIds: any, startX: number, endX: number, startY: number, endY: number, delay: boolean, delayLen: number){
     const haveDelay = ((endX-startX)>20 && (endY-startY)>20) && delay;
     if(haveDelay && !this.finishSteps){
