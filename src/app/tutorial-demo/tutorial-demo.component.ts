@@ -539,7 +539,7 @@ export class TutorialDemoComponent {
       }
     }
     // updates the text on the right
-    this.tutorialText = "The Voronoi diagram is complete! \n\nClick the 'Reset' button to try the demo again.\n\nDo not add points at this stage."
+    this.tutorialText = "The Voronoi diagram is complete! \n\nClick the 'Reset' button to try the demo again. It may take a few seconds.\n\nDo not add points at this stage."
     // says diagram is made and updates the chart to see the regions
     this.diagramNotMade = false;
     this.chartElement.chart!.update('none');

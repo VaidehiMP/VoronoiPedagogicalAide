@@ -1,8 +1,10 @@
 #chart {
-  display: block; /* Required so width/height take effect */
+  display: block;
   width: 750px;
   height: 450px;
-  border: 2px solid #333333;
+  border: solid;
+  border-width: 2px;
+  border-color: #333333;
 }
 
 .box{

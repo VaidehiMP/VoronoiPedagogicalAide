@@ -1,10 +1,6 @@
 import { Component } from '@angular/core';
-import { RouterOutlet, Routes } from '@angular/router';
-import { TutorialDemoComponent } from './tutorial-demo/tutorial-demo.component';
-import { GrowTreesDemoComponent } from './grow-trees-demo/grow-trees-demo.component';
-import { OverviewProjectComponent } from './overview-project/overview-project.component';
+import { RouterOutlet } from '@angular/router';
 import { NavbarComponent } from './navbar/navbar.component';
-import { ResourcesComponent } from './resources/resources.component';
 import { CommonModule } from '@angular/common';
 
 @Component({
