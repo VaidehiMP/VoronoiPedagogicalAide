@@ -1,7 +1,7 @@
 <h1>The Divide-and-Conquer Algorithm</h1>
 <p>When tackling a big spring cleaning, people often divide up tasks to speed up the process. For example, if there are six rooms in the house, we have a family of six, and each room takes an hour to clean, then each person would tackle a room and finish the cleaning in one hour instead of one person doing it in six. This algorithm follows the same concept.</p>
-<p>The naive approach to finding the regions of a Voronoi diagram is to go through each point in the plane, check its distance from each point, and assign it to the point its closest to. However, as the size of the plane and number of points increases, the time to find the Voronoi diagram increases exponentially. The time complexity would be O(W x H x n) where W is the width of the plane, H the height of the plane, and n the number of seed points.</p>
-<p>To decrease the time it would take, instead of checking the distance of each point in the plane, it is more efficient to check whether a set of points is closest to a seed point. Therefore, if you split the plane into regions of a specific size, you can use their corners to find their closest seed point. The steps of the algorithm are as follows:</p>
+<p>One naive approach to finding the regions of a Voronoi diagram is to go through each point in the plane, check its distance from each point, and assign it to the point its closest to. However, as the size of the plane and number of points increases, the time to find the Voronoi diagram increases dramatically. The time complexity would be O(W x H x n) where W is the width of the plane, H the height of the plane, and n the number of seed points.</p>
+<p>To decrease the time it would take, instead of checking the distance of each point in the plane, it is more efficient to check whether a set of points is closest to a seed point. Therefore, if you split the plane into regions of a specific size, you can use their corners to find their closest seed point. If all four corners are closest to the same seed point, the entire region between those corner points must also be closest to that seed point. The steps of the algorithm are as follows:</p>
 <ol>
     <li>Split the plane into boxes of a specified length.</li>
     <p>For each box: </p>
@@ -10,10 +10,12 @@
     <p>If all 4 corners are closest to the same seed point, record that region as belonging to that seed point.</p>
     <p>Else, split the box into 4 boxes and repeat the process on each box until a box is found with all four points closest to one seed point or split it to the point we have only one point. If we have only one point, assign it to its closest seed point.</p>
 </ol>
+<p>(This has one additional step on top of the algorithm described in the article linked on the Resources page. I added a step to first split the plane into boxes instead of just processing the entire grid in the start. This is to prevent issues where boxes that are too large fail to realize that they need to split further because the seed points are really close and though the corners are closer to one seed point, there are points in the box closer to the second seed point.  This prevents falsely recorded regions.)</p>
 <p>Here are some examples of what the diagrams made with this algorithm could look like:</p>
 <img src="assets/images/ex1.png" alt="image of Voronoi diagram" width="450" height="300"/>
 <img src="assets/images/ex2.png" alt="image of Voronoi diagram" width="450" height="300"/>
 <p>As you can see in the images, as the algorithm hits boxes with points in multiple regions, it is split into smaller and smaller boxes until it finds one where the points or point are all in one region.</p>
+<p>In my implementation, it is assumed that the width and height of the plane is at least 50 pixels and a multiple of 50.</p>
 <h2>The Demo</h2>
 <p>In the demo below, you can see for yourself how the divide-and-conquer algorithm is used to find the regions of a Voronoi diagram. Read the text to the right to understand what to do next.</p>
 <div class="demoBox">

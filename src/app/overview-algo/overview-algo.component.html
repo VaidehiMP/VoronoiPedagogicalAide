@@ -1,8 +1,10 @@
 <h1>Voronoi Digrams: Pedagogical Aid</h1>
 <p>Voronoi diagrams are a partition of a plane into regions based around seed points.</p>
-<p>Imagine you are given n seed points and scatter them on a plane. We then form regions where every location (point) in that region is closer to its region's seed point than any other seed point. These regions form a diagram which is called a Voronoi diagram.</p>
+<p>Imagine you are given n seed points and scatter them on a plane. We then form regions where every location (point) in that region is closer to its region's seed point than any other seed point. These regions form a diagram which is called a Voronoi diagram. The edges of a Voronoi diagram are made up of points that are equidistant to the seed points on either side of it.</p>
 <p>Below is an example of a Voronoi diagram. The dots are the seed points and each color represents the region the seed point is in.</p>
 <img src="assets/images/VoronoiDiagramEx.png" alt="image of Voronoi diagram" width="400" height="400"/>
+<p>To find the edges of a Voronoi diagram, a simple or naive method is to find the Euclidean distance of every location in the plane from every seed point and save locations that are at equal distance from multiple seed points. The Euclidean distance is the distance between two points if you drew a straight line between them. The Euclidean distance formula for two points with the coordinates (a, b) and (c, d) is: distance = √(c-a)^2+(d-b)^2. However, this naive method has a time complexity of O(H x W x n) where H is the height of the plane, W is the width of the plane, and n is the number of seed points. As the number of seed points increases, the amount of computation also increases dramatically which makes it inefficient.</p>
+<p>Another inefficient method uses the intersection of half-planes. For each seed, you can find its edges by intersecting n-1 half-planes made from that seed and every other seed. This leads to a time complexity of O(n^2log(n)) because calculating the intersection between n-1 half planes is O(nlogn). As the number of seed points increases, the time needed for this algorithm also increases dramatically.</p>
 <p>There are many different algorithms that can be used to find Voronoi diagrams more efficiently. Here are a few of those algorithms:</p>
 <ul>
     <li>Fortune's Algorithm</li>
@@ -25,5 +27,5 @@
     <img src="assets/images/arrow_right.png" alt="image of Voronoi diagram" width="60" height="40"/>
     <img src="assets/images/shamos4.png" alt="image of Voronoi diagram" width="150" height="250"/>
     <li>Divide-and-Conquer Algorithm</li>
-    <p>Use the 'Algortithm' link in the navbar to get a detailed explanation.</p>
+    <p>Use "The Algortithm" tab in the navbar to get a detailed explanation.</p>
 </ul>
